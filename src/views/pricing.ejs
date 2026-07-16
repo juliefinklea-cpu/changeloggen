@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing — ChangelogGen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <nav class="bg-white border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold text-indigo-600">ChangelogGen</a>
+      <div class="flex items-center gap-4">
+        <% if (user) { %>
+          <a href="/dashboard" class="text-sm text-gray-600 hover:text-indigo-600">Dashboard</a>
+          <a href="/auth/logout" class="text-sm text-gray-600 hover:text-indigo-600">Logout</a>
+        <% } else { %>
+          <a href="/auth/github" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700">Sign in</a>
+        <% } %>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-5xl mx-auto px-4 py-16">
+    <h1 class="text-4xl font-bold text-center mb-4">Simple, transparent pricing</h1>
+    <p class="text-center text-gray-500 mb-12">Start free, upgrade when you need more.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 flex flex-col">
+        <h2 class="text-xl font-bold mb-1">Free</h2>
+        <p class="text-3xl font-bold mb-1">$0</p>
+        <p class="text-sm text-gray-400 mb-6">/month</p>
+        <ul class="space-y-2 text-sm mb-8 flex-1">
+          <li>✓ 1 repository</li>
+          <li>✓ 50 releases/year</li>
+          <li>✓ All 3 audience tones</li>
+          <li>✓ Public changelog page</li>
+          <li class="text-gray-300">✗ Team summaries</li>
+          <li class="text-gray-300">✗ Custom templates</li>
+        </ul>
+        <a href="/auth/github" class="block text-center bg-gray-100 text-gray-700 py-2 rounded-lg hover:bg-gray-200">Get Started</a>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border-2 border-indigo-500 p-6 flex flex-col relative">
+        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-xs px-3 py-1 rounded-full">Popular</div>
+        <h2 class="text-xl font-bold mb-1">Pro</h2>
+        <p class="text-3xl font-bold mb-1">$29</p>
+        <p class="text-sm text-gray-400 mb-6">/month</p>
+        <ul class="space-y-2 text-sm mb-8 flex-1">
+          <li>✓ 5 repositories</li>
+          <li>✓ Unlimited releases</li>
+          <li>✓ All 3 audience tones</li>
+          <li>✓ Public changelog page</li>
+          <li>✓ Slack/email summaries</li>
+          <li class="text-gray-300">✗ Custom templates</li>
+        </ul>
+        <a href="/auth/github" class="block text-center bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700">Upgrade to Pro</a>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 flex flex-col">
+        <h2 class="text-xl font-bold mb-1">Business</h2>
+        <p class="text-3xl font-bold mb-1">$99</p>
+        <p class="text-sm text-gray-400 mb-6">/month</p>
+        <ul class="space-y-2 text-sm mb-8 flex-1">
+          <li>✓ Unlimited repositories</li>
+          <li>✓ Unlimited releases</li>
+          <li>✓ All 3 audience tones</li>
+          <li>✓ Public changelog page</li>
+          <li>✓ Slack/email summaries</li>
+          <li>✓ Custom templates</li>
+          <li>✓ SSO & priority support</li>
+        </ul>
+        <a href="/auth/github" class="block text-center bg-gray-100 text-gray-700 py-2 rounded-lg hover:bg-gray-200">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

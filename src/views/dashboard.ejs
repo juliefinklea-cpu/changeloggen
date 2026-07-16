@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — ChangelogGen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <nav class="bg-white border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold text-indigo-600">ChangelogGen</a>
+      <div class="flex items-center gap-4">
+        <span class="text-sm text-gray-500"><%= user.login %></span>
+        <a href="/pricing" class="text-sm text-gray-600 hover:text-indigo-600">Pricing</a>
+        <a href="/auth/logout" class="text-sm text-gray-600 hover:text-indigo-600">Logout</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-2xl font-bold">Dashboard</h1>
+        <p class="text-gray-500 text-sm">Plan: <span class="capitalize font-medium"><%= subscription.plan %></span></p>
+      </div>
+      <button onclick="syncRepos()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700">
+        + Sync Repos
+      </button>
+    </div>
+
+    <div id="repos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <% repos.forEach(repo => { %>
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="font-semibold"><%= repo.full_name %></h3>
+              <p class="text-xs text-gray-400"><%= repo.description ? repo.description.slice(0, 60) + '...' : 'No description' %></p>
+            </div>
+          </div>
+          <div class="flex gap-2 mt-3">
+            <button onclick="generateChangelog(<%= repo.id %>, 'developers')" class="text-xs bg-gray-100 px-3 py-1.5 rounded hover:bg-gray-200">Generate</button>
+            <a href="/changelog/<%= repo.owner %>/<%= repo.name %>" class="text-xs text-indigo-600 px-3 py-1.5 hover:underline">View</a>
+          </div>
+        </div>
+      <% }) %>
+      <% if (repos.length === 0) { %>
+        <div class="col-span-full text-center py-12 text-gray-400">
+          <p class="text-lg mb-2">No repos yet</p>
+          <p class="text-sm">Click "Sync Repos" to connect your GitHub repositories.</p>
+        </div>
+      <% } %>
+    </div>
+
+    <div id="releases" class="mt-10">
+      <h2 class="text-xl font-bold mb-4">Recent Releases</h2>
+      <div id="release-list" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <script>
+    async function syncRepos() {
+      const res = await fetch('/api/repos');
+      const repos = await res.json();
+      location.reload();
+    }
+
+    async function generateChangelog(repoId, audience) {
+      const res = await fetch(`/api/repos/${repoId}/generate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ audience }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        window.location.href = `/releases/${data.id}/edit`;
+      } else {
+        alert('Failed to generate changelog. Check your OpenAI API key is set.');
+      }
+    }
+
+    // Load recent releases
+    (async () => {
+      const res = await fetch('/api/me');
+      const { user } = await res.json();
+      const repos = <%= JSON.stringify(repos) %>;
+      const list = document.getElementById('release-list');
+      for (const repo of repos) {
+        const r = await fetch(`/api/repos/${repo.id}/releases`);
+        const releases = await r.json();
+        releases.slice(0, 5).forEach(rel => {
+          const div = document.createElement('div');
+          div.className = 'bg-white p-4 rounded-lg border border-gray-100 flex items-center justify-between';
+          div.innerHTML = `
+            <div>
+              <span class="font-mono text-sm font-medium">${rel.version}</span>
+              <span class="text-gray-500 text-sm ml-2">${rel.title || 'Untitled'}</span>
+              <span class="text-xs ml-2 px-2 py-0.5 rounded ${rel.status === 'published' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}">${rel.status}</span>
+            </div>
+            <a href="/releases/${rel.id}/edit" class="text-indigo-600 text-sm hover:underline">Edit</a>
+          `;
+          list.appendChild(div);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

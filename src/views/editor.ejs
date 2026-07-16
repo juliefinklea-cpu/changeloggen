@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Changelog — ChangelogGen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <nav class="bg-white border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold text-indigo-600">ChangelogGen</a>
+      <div class="flex items-center gap-4">
+        <a href="/dashboard" class="text-sm text-gray-600 hover:text-indigo-600">Dashboard</a>
+        <span class="text-sm text-gray-500"><%= user.githubLogin %></span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-2xl font-bold"><%= release.repo_name %></h1>
+        <p class="text-gray-500 text-sm font-mono"><%= release.version %> · <span class="capitalize"><%= release.audience %></span> · <%= release.status %></p>
+      </div>
+      <div class="flex gap-2">
+        <select id="audience-select" class="text-sm border border-gray-300 rounded-lg px-3 py-2">
+          <option value="developers" <%= release.audience === 'developers' ? 'selected' : '' %>>👩‍💻 Developers</option>
+          <option value="users" <%= release.audience === 'users' ? 'selected' : '' %>>👤 Users</option>
+          <option value="executives" <%= release.audience === 'executives' ? 'selected' : '' %>>💼 Executives</option>
+        </select>
+        <button onclick="regenerate()" class="text-sm bg-gray-100 px-4 py-2 rounded-lg hover:bg-gray-200">Regenerate</button>
+        <button onclick="publish()" class="text-sm bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
+          <%= release.status === 'published' ? 'Update' : 'Publish' %>
+        </button>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+      <textarea id="editor" class="w-full h-[500px] p-6 font-mono text-sm border-0 focus:ring-0 resize-none" spellcheck="false"><%= release.content %></textarea>
+    </div>
+
+    <div class="mt-4 flex items-center justify-between text-sm text-gray-400">
+      <span>💡 Edit the markdown directly, then publish.</span>
+      <div class="flex gap-4">
+        <a href="/changelog/<%= release.owner %>/<%= release.repo_slug %>" class="text-indigo-600 hover:underline">View public page</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const releaseId = <%= release.id %>;
+    const editor = document.getElementById('editor');
+
+    async function publish() {
+      const res = await fetch(`/api/releases/${releaseId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          content: editor.value,
+          title: editor.value.split('\n')[0].replace(/^#+\s*/, ''),
+          status: 'published',
+          audience: document.getElementById('audience-select').value,
+        }),
+      });
+      if (res.ok) {
+        alert('Published!');
+        window.location.reload();
+      } else {
+        alert('Failed to publish');
+      }
+    }
+
+    async function regenerate() {
+      const audience = document.getElementById('audience-select').value;
+      const res = await fetch(`/api/repos/${<%= release.repo_id %>}/generate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ audience }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        editor.value = data.content;
+      } else {
+        alert('Failed to regenerate');
+      }
+    }
+  </script>
+</body>
+</html>

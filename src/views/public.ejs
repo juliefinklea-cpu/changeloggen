@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= repo.full_name %> — Changelog</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <nav class="bg-white border-b border-gray-200">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold text-indigo-600">ChangelogGen</a>
+      <span class="text-sm text-gray-500">Public Changelog</span>
+    </div>
+  </nav>
+
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold mb-2"><%= repo.full_name %></h1>
+    <p class="text-gray-500 mb-8"><%= repo.description || 'Changelog' %></p>
+
+    <% if (releases.length === 0) { %>
+      <div class="text-center py-16 text-gray-400">
+        <p class="text-lg">No published changelogs yet.</p>
+        <p class="text-sm">Check back soon!</p>
+      </div>
+    <% } %>
+
+    <% releases.forEach(rel => { %>
+      <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-4">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="font-mono font-bold text-lg"><%= rel.version %></span>
+          <span class="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-600 capitalize"><%= rel.audience %></span>
+          <span class="text-xs text-gray-400"><%= new Date(rel.published_at).toLocaleDateString() %></span>
+        </div>
+        <div class="prose prose-sm max-w-none">
+          <%- rel.content.replace(/\n/g, '<br>') %>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+  <footer class="border-t border-gray-200 py-6 text-center text-sm text-gray-400">
+    Powered by <a href="/" class="text-indigo-600">ChangelogGen</a>
+  </footer>
+</body>
+</html>

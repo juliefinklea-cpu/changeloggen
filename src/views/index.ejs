@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChangelogGen — AI-Powered Release Notes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <nav class="bg-white border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold text-indigo-600">ChangelogGen</a>
+      <div class="flex items-center gap-4">
+        <% if (user) { %>
+          <a href="/dashboard" class="text-sm text-gray-600 hover:text-indigo-600">Dashboard</a>
+          <a href="/auth/logout" class="text-sm text-gray-600 hover:text-indigo-600">Logout</a>
+        <% } else { %>
+          <a href="/pricing" class="text-sm text-gray-600 hover:text-indigo-600">Pricing</a>
+          <a href="/auth/github" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700">Sign in with GitHub</a>
+        <% } %>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="max-w-4xl mx-auto px-4 py-20 text-center">
+      <h1 class="text-5xl font-bold mb-6">Stop writing changelogs.<br>Let AI do it.</h1>
+      <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+        Connect your GitHub repo and get beautiful, audience-aware release notes generated automatically — for developers, users, or executives.
+      </p>
+      <a href="/auth/github" class="inline-block bg-indigo-600 text-white px-8 py-3 rounded-lg text-lg font-medium hover:bg-indigo-700">
+        Get Started Free
+      </a>
+      <p class="text-sm text-gray-400 mt-3">No credit card required • Free tier includes 1 repo</p>
+    </section>
+
+    <section class="max-w-5xl mx-auto px-4 py-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+        <div class="text-3xl mb-3">🔗</div>
+        <h3 class="font-semibold text-lg mb-2">Connect GitHub</h3>
+        <p class="text-gray-600 text-sm">Link any public repo. We read your commits and PRs to understand what changed.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+        <div class="text-3xl mb-3">🤖</div>
+        <h3 class="font-semibold text-lg mb-2">AI Generates</h3>
+        <p class="text-gray-600 text-sm">Our AI clusters changes by theme, flags breaking changes, and writes clear summaries.</p>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+        <div class="text-3xl mb-3">✅</div>
+        <h3 class="font-semibold text-lg mb-2">Review & Publish</h3>
+        <p class="text-gray-600 text-sm">Review, edit, and publish. Choose the tone — technical, user-friendly, or executive.</p>
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto px-4 py-16 text-center">
+      <h2 class="text-3xl font-bold mb-4">Three audiences, one changelog</h2>
+      <p class="text-gray-600 mb-8">Switch between developer, user, and executive tones with one click.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
+        <div class="bg-gray-900 text-green-400 p-4 rounded-lg text-xs font-mono leading-relaxed">
+          <div class="text-white font-bold mb-2">👩‍💻 Developers</div>
+          feat(core): add middleware pipeline<br>
+          fix(api): resolve race condition in RateLimiter<br>
+          chore(deps): bump axios to 1.7.0
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow-sm border text-sm leading-relaxed">
+          <div class="font-bold mb-2">👤 Users</div>
+          🚀 New: Custom workflows now supported<br>
+          🐛 Fixed: App no longer crashes on slow networks<br>
+          🔧 Improved: 2x faster page loads
+        </div>
+        <div class="bg-indigo-50 p-4 rounded-lg text-sm leading-relaxed">
+          <div class="font-bold mb-2">💼 Executives</div>
+          • Q3 performance push: latency cut 40%<br>
+          • API v2 launched — 15 new enterprise customers<br>
+          • Platform reliability improved to 99.97%
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-gray-200 py-6 text-center text-sm text-gray-400">
+    ChangelogGen — Built with AI
+  </footer>
+</body>
+</html>
